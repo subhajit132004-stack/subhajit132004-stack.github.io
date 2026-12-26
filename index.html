@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Subhajit Mondal | Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Subhajit Mondal, a BCA student aiming for software development and data analytics. Dark navy and crimson design with animated cursors that build the page, project cards, timelines and contact links.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07041a;--r:#ff2d55;--t:#f5f3ff;--m:#a9a4c2;--l:#ffffff1c;--h:Anton,Impact,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:radial-gradient(900px 600px at 0 20%,#3a0f4d66,transparent),var(--bg);color:var(--t);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;z-index:-1}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding:14px 6vw;background:#07041ae6;font-size:14px}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.logo,h1,h2,h3,.big{font-family:var(--h);font-weight:400}.logo{font-size:22px}i{color:var(--r);font-style:normal}
+nav div{display:flex;gap:18px;flex-wrap:wrap}nav a:hover{color:var(--r)}
+button,.btn,input,textarea{font:inherit;color:var(--t);background:none;border:1px solid var(--l);padding:9px 16px;border-radius:4px}
+button,.btn{cursor:pointer;font-weight:600;transition:.3s}button:hover,.btn:hover{background:var(--r);border-color:var(--r)}
+section{padding:90px 6vw}
+h2{font-size:clamp(36px,6vw,76px);line-height:1.05;text-transform:uppercase;margin-bottom:34px}
+h3{font-size:25px;letter-spacing:.5px}p,li{color:var(--m)}
+.hero{position:relative;min-height:88vh;display:grid;align-content:center;padding-top:30px;overflow:hidden}
+.ghost{position:absolute;top:8%;left:50%;translate:-50%;font:21vw/1 var(--h);color:var(--r);opacity:.9;mask-image:linear-gradient(#000 45%,transparent)}
+.photo{position:absolute;bottom:0;left:50%;translate:-50%;height:80%;display:flex;align-items:flex-end;filter:drop-shadow(0 0 30px #ff2d5588)}
+.photo img{height:100%}.photo span{font:clamp(90px,15vw,210px)/1.3 var(--h);-webkit-text-stroke:2px var(--t);color:var(--bg)}
+.hi{position:relative;max-width:440px}.hello{font:600 38px Caveat,cursive}
+h1{font-size:clamp(54px,8vw,112px);line-height:1}
+.role{font:26px var(--h);color:var(--r);min-height:44px}
+.tag{display:inline-block;background:#000a;padding:6px 12px;font-size:12px;font-weight:800;margin-bottom:12px}
+.stats{position:absolute;right:6vw;top:50%;width:170px}.stats b{font:44px var(--h);display:block}.stats p{margin-bottom:18px}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px}
+.card{border:1px solid var(--l);border-radius:8px;overflow:hidden;background:#0d0926;transition:transform .2s,border-color .3s;transform-style:preserve-3d}.card:hover{border-color:var(--r)}
+.art{height:220px;display:flex;align-items:flex-end;padding:20px;background:repeating-radial-gradient(circle at 75% 40%,#fff2 0 1px,transparent 1px 24px),linear-gradient(135deg,var(--c),#0d0926)}
+.big{font-size:52px;line-height:1.1;transform:translateZ(40px)}
+.pad{padding:22px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chips span{border:1px solid var(--l);padding:4px 12px;font-size:13px;border-radius:3px}
+.marq{overflow:hidden;border-block:1px solid var(--l);padding:16px 0;white-space:nowrap}.marq div{display:inline-block;font:28px var(--h);animation:m 25s linear infinite}@keyframes m{to{transform:translateX(-50%)}}
+.quote{background:linear-gradient(140deg,#d91e45,#6b0d2b);padding:28px;rotate:2deg;font:600 30px/1.3 Caveat,cursive}
+.sk{border-bottom:2px solid var(--l);padding:18px 0;position:relative}.sk:after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--r);transition:width 1.2s}.sk.on:after{width:100%}
+.line{border-left:2px solid var(--r);padding-left:28px;display:grid;gap:44px;max-width:780px}.line>div{position:relative}.line>div:before{content:"";position:absolute;left:-35px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--r)}
+li{margin-left:18px}
+input,textarea{width:100%;margin-bottom:12px}
+.cur{position:absolute;z-index:40;pointer-events:none;width:14px;height:18px;background:var(--t);clip-path:polygon(0 0,100% 65%,50% 68%,28% 100%)}
+.box{position:absolute;z-index:39;pointer-events:none;border:1px solid #3b82f6;background:#3b82f62b}
+#ring{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px;border:1px solid var(--r);border-radius:50%;pointer-events:none;z-index:50;transition:transform .12s,scale .2s;display:none}
+footer{padding:30px 6vw;color:var(--m);border-top:1px solid var(--l)}
+@media(max-width:800px){.stats{position:relative;top:0;right:0;width:auto;display:flex;gap:24px;margin-top:20px}.photo{position:relative;left:auto;translate:none;height:min(420px,110vw);justify-content:center;margin-bottom:-30px;mask-image:linear-gradient(#000 80%,transparent)}nav{position:static}section{padding:64px 6vw}}
+@media(min-width:801px) and (max-width:1100px){.photo{height:62%;left:58%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.photo img{animation:breathe 5s ease-in-out infinite;transition:translate .4s ease-out}
+.photo img.in{animation:wipe 1.6s .5s cubic-bezier(.7,0,.2,1) backwards,breathe 5s 2.1s ease-in-out infinite}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0);scale:1.12;filter:brightness(2.2)}}
+@keyframes breathe{50%{scale:1.025;filter:drop-shadow(0 0 22px #ff2d55aa)}}
+.photo .cur{left:0;top:0;width:10px;height:13px;transition:opacity .5s}
+</style></head><body>
+<canvas id="bg"></canvas><div id="ring"></div>
+<nav><a class="logo" href="#top">SUBHAJIT<i>.</i></a>
+<div><a href="#work">Work</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#certs">Certificates</a><a href="#contact">Contact</a></div>
+<div><button id="replay">Watch it build</button><button id="motion">Motion on</button></div></nav>
+
+<header class="hero" id="top"><section style="position:static;padding:0 6vw">
+<div class="ghost b">PORTFOLIO</div><div class="photo b" id="photo"><span>SM</span></div>
+<div class="hi"><div class="tag b">BCA student<br><i>Data analytics and software</i></div>
+<div class="hello b">Hello, I’m</div><h1 class="b">SUBHAJIT<br>MONDAL<i>.</i></h1>
+<div class="role b" id="role">Software Developer</div>
+<div class="row b"><a class="btn" href="#work">See my projects</a><a class="btn" href="#contact">Contact me</a></div></div>
+<div class="stats b"><p><b>3</b>featured projects</p><p><b>8</b>weeks of internship training</p></div>
+</section></header>
+
+<section id="work"><h2 class="b">The work.<br><i>The builds.</i></h2><div class="grid" id="projects"></div></section>
+<div class="marq"><div id="marq"></div></div>
+
+<section id="about"><h2 class="b">Not just code.<br>Answers from <i>data.</i></h2>
+<div class="grid"><p class="b">I’m Subhajit, a BCA student at Swami Vivekanand Institute of Modern Science. I’m interested in software development, data analytics, AI and emerging technologies, and I like learning by building.</p>
+<div class="quote b">Goal: to work as a Software Developer or Data Analyst.</div></div>
+<div class="grid" id="skills" style="margin-top:40px"></div></section>
+
+<section id="journey"><h2 class="b">Keep moving. Keep building<i>.</i></h2>
+<div class="line">
+<div class="b"><h3>AI/ML and Generative AI internship</h3><p>Ailabs Academy (a division of DCG Data-Core Systems India Pvt Ltd)<br>27 July to 18 September 2026</p><ul><li>Completed an 8-week Industrial Training cum Internship in Data Science with Generative AI.</li></ul></div>
+<div class="b"><h3>Bachelor of Computer Applications</h3><p>Swami Vivekanand Institute of Modern Science<br>Started June 2024, now in 3rd year</p></div>
+<div class="b"><h3>Higher Secondary</h3><p>Completed 2022</p></div>
+</div></section>
+
+<section id="certs"><h2 class="b">Little wins.<br><i>Big meaning.</i></h2><div class="grid">
+<div class="card pad b"><h3>Data Science with Generative AI</h3><p>8-week Industrial Training cum Internship<br>Ailabs Academy, 2026</p></div></div></section>
+
+<section id="contact"><h2 class="b">Let’s work<br>together<i>.</i></h2><div class="grid">
+<div class="b"><p>Email</p><h3><a href="mailto:mondalsubhajit613@gmail.com">mondalsubhajit613@gmail.com</a></h3>
+<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://github.com/itssuvo79">GitHub</a><a class="btn" id="li" target="_blank" rel="noopener" hidden>LinkedIn</a><button id="copy">Copy email</button></div></div>
+<form class="b" id="form"><input id="n" placeholder="Your name" aria-label="Your name" required><textarea id="msg" rows="4" placeholder="Your message" aria-label="Your message" required></textarea><button>Open in email app</button></form></div></section>
+<footer>© 2026 Subhajit Mondal</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+/* EDIT HERE */
+const PHOTO="photo.png", LINKEDIN="";   // photo: transparent PNG file name; LinkedIn: full profile link
+const PROJECTS=[
+ {title:"Leaf Disease Detection System",big:"Potato + Tomato",c:"#0f766e",text:"Predicts leaf disease from features such as leaf area, colour, texture and moisture, and compares two models.",tech:["Python","Jupyter","Decision Tree","Random Forest"],link:""},
+ {title:"Gesture Control Volume System",big:"Touch-free",c:"#a3174f",text:"Changes system volume in real time using hand gestures seen by the webcam.",tech:["Python","OpenCV","MediaPipe","Pycaw"],link:""},
+ {title:"Portfolio",big:"Portfolio",c:"#8a4b12",text:"A responsive portfolio with animated cursors, a typing headline, 3D project cards and a contact form.",tech:["HTML","CSS","JavaScript","GSAP"],link:""}];
+const SKILLS=[["Python","Used in my ML and gesture control projects"],["SQL","Querying and managing data"],["Power BI","Dashboards and visualisation"],["Microsoft Excel","Data work and analysis"],["Java","Currently learning"]];
+
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+$("#projects").innerHTML=PROJECTS.map(p=>`<article class="card b"><div class="art" style="--c:${p.c}"><div class="big">${p.big}</div></div><div class="pad"><h3>${p.title}</h3><p>${p.text}</p><div class="chips">${p.tech.map(t=>`<span>${t}</span>`).join("")}</div><a class="btn" target="_blank" rel="noopener" href="${p.link||"https://github.com/itssuvo79"}">${p.link?"View code":"My GitHub profile"}</a></div></article>`).join("");
+$("#skills").innerHTML=SKILLS.map(s=>`<div class="sk"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+$("#marq").innerHTML=(SKILLS.map(s=>s[0]).join(" <i>/</i> ")+" <i>/</i> ").repeat(4);
+if(PHOTO)$("#photo").innerHTML=`<img src="${PHOTO}" alt="Subhajit Mondal">`;
+if(LINKEDIN){$("#li").href=LINKEDIN;$("#li").hidden=false}
+
+let motion=!matchMedia("(prefers-reduced-motion:reduce)").matches&&!!window.gsap;
+/* cursors draw a selection box, then the element appears */
+function build(el,i){
+  if(!motion)return;
+  const r=el.getBoundingClientRect(),x=r.left+scrollX,y=r.top+scrollY,w=r.width,h=r.height;
+  const box=document.body.appendChild(Object.assign(document.createElement("div"),{className:"box"}));
+  const curs=[0,1,2,3].map(()=>document.body.appendChild(Object.assign(document.createElement("i"),{className:"cur"})));
+  gsap.set(el,{opacity:0,y:20});
+  const tl=gsap.timeline({delay:i*.18,onComplete(){box.remove();curs.forEach(c=>c.remove())}});
+  tl.fromTo(curs,{x:()=>x+Math.random()*w,y:()=>y+h+Math.random()*200},{x:n=>x+w*(.55+n*.12),y:n=>y+h-n*9,duration:.45,stagger:.03})
+    .fromTo(box,{left:x,top:y,width:0,height:0},{width:w,height:h,duration:.35},.15)
+    .to(el,{opacity:1,y:0,duration:.5,clearProps:"transform,opacity"})
+    .to([box,...curs],{opacity:0,duration:.25},"<");
+}
+let io;
+function start(){
+  io&&io.disconnect();let first=true;
+  io=new IntersectionObserver(es=>{es.filter(e=>e.isIntersecting).forEach((e,i)=>{io.unobserve(e.target);e.target.classList.add("on");if(e.target.matches(".b"))build(e.target,i)});first=false},{threshold:.15});
+  all(".b,.sk").forEach(e=>io.observe(e));
+}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(start);
+$("#replay").onclick=()=>{scrollTo({top:0,behavior:"instant"});start()};
+$("#motion").onclick=e=>{motion=!motion&&!!window.gsap;e.target.textContent=motion?"Motion on":"Motion off";$("#marq").style.animationPlayState=motion?"running":"paused"};
+if(!motion){$("#motion").textContent="Motion off"}
+
+const roles=["Software Developer","Data Analyst","AI Enthusiast"];let ri=0,ci=roles[0].length,d=-1;
+(function type(){if(motion){ci+=d;if(roles[ri].slice(0,ci).endsWith(" Anal"))ci+=d;$("#role").textContent=roles[ri].slice(0,ci)+"_";if(ci<=0){d=1;ri=(ri+1)%3}if(ci>=roles[ri].length)d=-1}setTimeout(type,ci>=roles[ri].length?1600:75)})();
+
+if(matchMedia("(pointer:fine)").matches){const g=$("#ring");g.style.display="block";
+ addEventListener("pointermove",e=>{g.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;g.style.scale=e.target.closest("a,button")?1.7:1});
+ all(".card").forEach(c=>{c.onpointermove=e=>{if(!motion)return;const r=c.getBoundingClientRect();c.style.transform=`perspective(800px) rotateY(${((e.clientX-r.left)/r.width-.5)*9}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*9}deg)`};c.onpointerleave=()=>c.style.transform=""})}
+
+const cv=$("#bg"),cx=cv.getContext("2d");let mx=-999,my=-999,P;
+function size(){cv.width=innerWidth;cv.height=innerHeight;P=Array.from({length:Math.min(90,innerWidth/14)},()=>[Math.random()*cv.width,Math.random()*cv.height,Math.random()-.5,Math.random()-.5])}
+size();addEventListener("resize",size);addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY});
+(function draw(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{if(motion){p[0]=(p[0]+p[2]*.4+cv.width)%cv.width;p[1]=(p[1]+p[3]*.4+cv.height)%cv.height}cx.fillStyle="#ffffff55";cx.fillRect(p[0],p[1],2,2);if(Math.hypot(p[0]-mx,p[1]-my)<140){cx.strokeStyle="#ff2d5566";cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(mx,my);cx.stroke()}});requestAnimationFrame(draw)})();
+
+$("#copy").onclick=e=>navigator.clipboard.writeText("mondalsubhajit613@gmail.com").then(()=>e.target.textContent="Email copied",()=>e.target.textContent="Select the address above");
+$("#form").onsubmit=e=>{e.preventDefault();location.href=`mailto:mondalsubhajit613@gmail.com?subject=${encodeURIComponent("Portfolio message from "+$("#n").value)}&body=${encodeURIComponent($("#msg").value)}`};
+
+/* photo: wipe-in, mouse parallax and a swarm of cursors, as in the reference */
+const ph=$("#photo"),img=ph.querySelector("img"),ghost=$(".ghost");
+if(img){
+  const intro=()=>{img.classList.remove("in");void img.offsetWidth;img.classList.add("in")};
+  intro();$("#replay").addEventListener("click",intro);
+  const swarm=Array.from({length:22},()=>({el:ph.appendChild(Object.assign(document.createElement("i"),{className:"cur"})),a:Math.random()*6.3,r:.15+Math.random()*.85,s:.3+Math.random()*.8}));
+  let px=0,py=0;
+  addEventListener("pointermove",e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5});
+  $("#motion").addEventListener("click",()=>{img.style.animationPlayState=motion?"running":"paused"});
+  if(!motion)img.style.animation="none";
+  (function fly(t){
+    const w=ph.clientWidth,h=ph.clientHeight;
+    img.style.translate=motion?`${px*24}px ${py*12}px`:"";
+    ghost.style.marginLeft=motion?`${-px*36}px`:"";
+    swarm.forEach(c=>{const k=t/1000*c.s+c.a;c.el.style.opacity=motion?.85:0;
+      c.el.style.transform=`translate(${w*(.5+Math.cos(k)*c.r*.3+px*.15)}px,${h*(.7+Math.sin(k*1.4)*c.r*.17+py*.1)}px)`});
+    requestAnimationFrame(fly);
+  })(0);
+}
+</script></body></html>
