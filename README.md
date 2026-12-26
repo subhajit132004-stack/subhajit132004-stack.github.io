@@ -1,2 +1,1 @@
-# Portfolio.github.io
-Personal portfolio of Subhajit Mondal, BCA student skilled in Python, SQL, Power BI and Excel, with AI/ML projects.
+## [🚀 Open my animated portfolio](https://subhajit132004-stack.github.io/Portfolio.github.io/)
